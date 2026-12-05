@@ -1,5 +1,9 @@
 # ShelfPulse — Philippine FMCG Medallion ETL Pipeline & Data Quality Platform
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://shelf-pulse.streamlit.app/)
+
+**Live Dashboard:** https://shelf-pulse.streamlit.app/
+
 > **Disclaimer:** All retail sales transactions, product catalogs, brand names, and store locations in this repository are **100% synthetic** and generated deterministically for portfolio and engineering demonstration purposes. No real trademarks or proprietary retail data are used.
 
 **ShelfPulse** is a portfolio-grade, fully offline data engineering project demonstrating a production-style **medallion-architecture ETL pipeline** (Bronze → Silver → Gold), a **declarative YAML-driven Data Quality (DQ) framework** with quarantine routing, **SHA-256 idempotent incremental ingestion**, **step-level retry observability**, and an interactive **Streamlit + Plotly monitoring dashboard** for Philippine FMCG retail sales across Luzon, Visayas, and Mindanao.
@@ -129,7 +133,7 @@ Requires **Python 3.11+**. No API keys or external services are required.
 
 ```bash
 # 1. Clone and enter the repo
-git clone <your-repo-url>
+git clone https://github.com/francisconguis/ShelfPulse.git
 cd ShelfPulse
 
 # 2. Create and activate a virtual environment (recommended)
