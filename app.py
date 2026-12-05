@@ -1,4 +1,4 @@
-"""ShelfPulse — Streamlit Monitoring & Analytics Dashboard for Philippine FMCG Retail ETL."""
+"""ShelfPulse - Streamlit Monitoring & Analytics Dashboard for Philippine FMCG Retail ETL."""
 
 from __future__ import annotations
 
@@ -235,7 +235,7 @@ def main() -> None:
             st.caption(f"Latest Run ID: `{latest['run_id']}`")
 
         with col_hist:
-            st.subheader("Run History — Rows In vs Clean vs Quarantined")
+            st.subheader("Run History - Rows In vs Clean vs Quarantined")
             hist = runs_df.sort_values("started_at", ascending=True).copy()
             hist["run_label"] = hist["run_id"].str.slice(-13)
             fig_hist = go.Figure()

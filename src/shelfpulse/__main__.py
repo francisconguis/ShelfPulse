@@ -19,7 +19,7 @@ console = Console()
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m shelfpulse",
-        description="ShelfPulse — Philippine FMCG Medallion ETL Pipeline & Data Quality CLI",
+        description="ShelfPulse - Philippine FMCG Medallion ETL Pipeline & Data Quality CLI",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -97,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
             seed=args.seed,
         )
 
-        step_table = Table(title=f"Run {summary.run_id} — Step Execution Summary")
+        step_table = Table(title=f"Run {summary.run_id} - Step Execution Summary")
         step_table.add_column("Step", style="cyan", no_wrap=True)
         step_table.add_column("Attempt", justify="right")
         step_table.add_column("Status", justify="center")

@@ -1,4 +1,4 @@
-# ShelfPulse — Philippine FMCG Medallion ETL Pipeline & Data Quality Platform
+# ShelfPulse - Philippine FMCG Medallion ETL Pipeline & Data Quality Platform
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://shelf-pulse.streamlit.app/)
 
@@ -21,7 +21,7 @@ flowchart LR
         S4["Master CSVs<br/>(Products & Stores)"]
     end
 
-    subgraph Bronze["Bronze Layer (DuckDB — Append-Only)"]
+    subgraph Bronze["Bronze Layer (DuckDB - Append-Only)"]
         B1["bronze.*_raw tables<br/>+ source_file, file_sha256, ingested_at, run_id"]
         M1["meta.ingested_files<br/>(SHA-256 Deduplication Registry)"]
     end
@@ -174,7 +174,7 @@ pytest -v                                     # Run all 29 offline unit & integr
 1. Push this repository to GitHub (the `.gitignore` keeps generated `data/raw/*` and `warehouse/*.duckdb` files out of git).
 2. Go to [share.streamlit.io](https://share.streamlit.io) and click **New app**.
 3. Select your repository, branch (`main`), and set **Main file path** to `app.py`.
-4. Click **Deploy** — no secrets or environment variables are needed.
+4. Click **Deploy** - no secrets or environment variables are needed.
 5. On first load, `app.py` automatically detects an empty warehouse, generates 30 days of synthetic Philippine FMCG data, and runs the full medallion pipeline so the dashboard is immediately populated.
 
 ---
