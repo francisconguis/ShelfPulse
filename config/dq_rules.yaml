@@ -1,0 +1,173 @@
+# ShelfPulse Declarative Data Quality Rules
+# Severity:
+#   error -> blocking; failing rows are routed to silver.quarantine and reduce DQ score
+#   warn  -> non-blocking; logged to meta.dq_results for observability
+
+rules:
+  # --- Row-level blocking rules (silver.sales) ---
+  - name: sales_transaction_id_not_null
+    table: silver.sales
+    column: transaction_id
+    rule_type: not_null
+    severity: error
+    threshold: 0.0
+    description: "Every sales record must have a non-null transaction ID."
+
+  - name: sales_sku_not_null
+    table: silver.sales
+    column: sku
+    rule_type: not_null
+    severity: error
+    threshold: 0.0
+    description: "Every sales record must reference a SKU."
+
+  - name: sales_store_id_not_null
+    table: silver.sales
+    column: store_id
+    rule_type: not_null
+    severity: error
+    threshold: 0.0
+    description: "Every sales record must reference a store ID."
+
+  - name: sales_sale_date_not_null
+    table: silver.sales
+    column: sale_date
+    rule_type: not_null
+    severity: error
+    threshold: 0.0
+    description: "Sale date must parse into a valid calendar date."
+
+  - name: sales_transaction_id_unique
+    table: silver.sales
+    column: transaction_id
+    rule_type: unique
+    severity: error
+    threshold: 0.0
+    description: "Transaction IDs must be unique across sales records."
+
+  - name: sales_quantity_accepted_range
+    table: silver.sales
+    column: quantity
+    rule_type: accepted_range
+    severity: error
+    threshold: 0.0
+    params:
+      min_value: 1
+      max_value: 500
+    description: "Quantity sold must be between 1 and 500 units."
+
+  - name: sales_unit_price_accepted_range
+    table: silver.sales
+    column: unit_price
+    rule_type: accepted_range
+    severity: error
+    threshold: 0.0
+    params:
+      min_value: 5.0
+      max_value: 5000.0
+    description: "Unit price (PHP) must be between 5.00 and 5000.00."
+
+  - name: sales_channel_accepted_values
+    table: silver.sales
+    column: channel
+    rule_type: accepted_values
+    severity: error
+    threshold: 0.0
+    params:
+      allowed_values:
+        - Supermarket
+        - Convenience
+        - E-Commerce
+    description: "Sales channel must be one of the standardized Philippine retail channels."
+
+  - name: sales_sku_format_regex
+    table: silver.sales
+    column: sku
+    rule_type: regex
+    severity: error
+    threshold: 0.0
+    params:
+      pattern: "^SKU-\\d{4}$"
+    description: "SKU must conform to canonical pattern SKU-NNNN."
+
+  - name: sales_store_id_format_regex
+    table: silver.sales
+    column: store_id
+    rule_type: regex
+    severity: error
+    threshold: 0.0
+    params:
+      pattern: "^STR-\\d{3}$"
+    description: "Store ID must conform to canonical pattern STR-NNN."
+
+  - name: sales_sku_referential_integrity
+    table: silver.sales
+    column: sku
+    rule_type: referential_integrity
+    severity: error
+    threshold: 0.0
+    params:
+      reference_table: silver.products
+      reference_column: sku
+    description: "SKU must exist in the products master table."
+
+  - name: sales_store_referential_integrity
+    table: silver.sales
+    column: store_id
+    rule_type: referential_integrity
+    severity: error
+    threshold: 0.0
+    params:
+      reference_table: silver.stores
+      reference_column: store_id
+    description: "Store ID must exist in the stores master table."
+
+  # --- Master table sanity checks ---
+  - name: products_sku_not_null
+    table: silver.products
+    column: sku
+    rule_type: not_null
+    severity: error
+    threshold: 0.0
+    description: "Product master SKU must not be null."
+
+  - name: products_unit_price_range
+    table: silver.products
+    column: unit_price
+    rule_type: accepted_range
+    severity: error
+    threshold: 0.0
+    params:
+      min_value: 5.0
+      max_value: 5000.0
+    description: "Product master unit price must be positive and realistic."
+
+  - name: stores_store_id_not_null
+    table: silver.stores
+    column: store_id
+    rule_type: not_null
+    severity: error
+    threshold: 0.0
+    description: "Store master store_id must not be null."
+
+  # --- Dataset-level observability rules (warn) ---
+  - name: sales_data_freshness
+    table: silver.sales
+    column: sale_date
+    rule_type: freshness
+    severity: warn
+    threshold: 0.0
+    params:
+      max_age_days: 3
+    description: "Latest sale_date should be within 3 days of the current run date."
+
+  - name: sales_daily_volume_anomaly
+    table: silver.sales
+    column: sale_date
+    rule_type: volume_anomaly
+    severity: warn
+    threshold: 0.0
+    params:
+      z_score_threshold: 2.5
+      trailing_days: 7
+    description: "Daily row count should not deviate more than 2.5 std devs from trailing 7-day average."

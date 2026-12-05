@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data & Warehouse artifacts (generated at runtime)
+data/raw/*
+!data/raw/.gitkeep
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+warehouse/exports/
+!warehouse/.gitkeep
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
